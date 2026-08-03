@@ -321,7 +321,20 @@ function updateConnectionStatus(status) {
 }
 
 // ── Çıkış ──
-function leaveQueue() {
+async function leaveQueue() {
+    const confirmMsg = (typeof t === 'function' ? t('confirmLeaveQueue') : null) || 'Sıradan çıkmak istediğinize emin misiniz? Sıranız iptal edilecektir.';
+    if (!confirm(confirmMsg)) {
+        return;
+    }
+
+    if (ticketId) {
+        try {
+            await apiPost(`/api/queue/cancel?ticket_id=${ticketId}`);
+        } catch (err) {
+            console.error('Sıra iptal edilirken sunucu hatası:', err);
+        }
+    }
+
     stopTracking();
     localStorage.removeItem('queue_ticket_id');
     ticketId = null;

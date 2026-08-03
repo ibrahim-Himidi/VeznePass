@@ -558,3 +558,46 @@ async def get_all_waiting_ticket_ids() -> List[int]:
         return [r["id"] for r in rows]
     finally:
         await db.close()
+
+
+async def cancel_queue(queue_id: int) -> bool:
+    """Sıradan çıkan / sırasını iptal eden çalışanın durumunu sıfırlar/iptal eder."""
+    db = await get_db()
+    try:
+        await db.execute("BEGIN IMMEDIATE")
+
+        cursor = await db.execute(
+            "SELECT employee_id, status FROM queue WHERE id = ?",
+            (queue_id,)
+        )
+        row = await cursor.fetchone()
+        if not row:
+            await db.rollback()
+            return False
+
+        employee_id = row["employee_id"]
+
+        # Zaten tamamlanmışsa iptal etme
+        if row["status"] == "COMPLETED":
+            await db.rollback()
+            return False
+
+        # Queue kaydını CANCELLED yap
+        await db.execute(
+            "UPDATE queue SET status = 'CANCELLED', completed_at = CURRENT_TIMESTAMP WHERE id = ?",
+            (queue_id,)
+        )
+
+        # Çalışanın durumunu tekrar PENDING yap
+        await db.execute(
+            "UPDATE employees SET status = 'PENDING' WHERE id = ?",
+            (employee_id,)
+        )
+
+        await db.commit()
+        return True
+    except Exception as e:
+        await db.rollback()
+        raise e
+    finally:
+        await db.close()

@@ -76,6 +76,19 @@ async def get_status(ticket_id: int):
     return position
 
 
+@router.post("/cancel")
+async def cancel_queue_ticket(ticket_id: int):
+    """Çalışan sıradan çıkar (sırasını iptal eder)."""
+    success = await queue_service.cancel_queue(ticket_id)
+    if not success:
+        raise HTTPException(status_code=400, detail="Sıra iptal edilemedi veya işlem bulunamadı.")
+
+    # WebSocket ile tüm panellere bildirim gönder
+    await manager.broadcast_admin({"type": "QUEUE_UPDATED"})
+    await manager.broadcast_tv({"type": "QUEUE_UPDATED"})
+    return {"message": "Sıranız iptal edildi."}
+
+
 # ── WebSocket ──
 
 @router.websocket("/ws/{ticket_id}")

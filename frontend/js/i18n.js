@@ -38,6 +38,7 @@ const translations = {
         errorGeneral: "Bir hata oluştu. Lütfen tekrar deneyin.",
         footerText: "Lütfen sıranız geldiğinde vezneye gidiniz",
         btnLeaveQueue: "Çıkış",
+        confirmLeaveQueue: "Sıradan çıkmak istediğinize emin misiniz? Sıranız iptal edilecektir.",
         noActivePeriodTitle: "Ödeme Sezonu Kapalı",
         noActivePeriodMsg: "Şu anda aktif bir ödeme dönemi bulunmamaktadır. Lütfen veznenin yeni dönemi başlatmasını bekleyin."
     },
@@ -77,6 +78,7 @@ const translations = {
         errorGeneral: "حدث خطأ. يرجى المحاولة مرة أخرى.",
         footerText: "يرجى التوجه إلى الصندوق عند حلول دورك",
         btnLeaveQueue: "خروج",
+        confirmLeaveQueue: "هل أنت تأكد من رغبتك في الخروج من الدور؟ سيتم إلغاء دورك.",
         noActivePeriodTitle: "فترة الدفع مغلقة",
         noActivePeriodMsg: "لا توجد فترة دفع نشطة حالياً. يرجى الانتظار حتى يبدأ الصندوق فترة جديدة."
     }
