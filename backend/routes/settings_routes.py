@@ -203,11 +203,12 @@ async def get_analytics():
     db = await get_db()
     try:
         # Aktif dönem bul
-        cursor = await db.execute("SELECT id FROM payroll_periods WHERE is_active = 1 LIMIT 1")
+        cursor = await db.execute("SELECT id, period_name FROM payroll_periods WHERE is_active = 1 LIMIT 1")
         period = await cursor.fetchone()
         if not period:
             return {
                 "active_period": False,
+                "period_name": "",
                 "total_budget": 0,
                 "paid_sum": 0,
                 "unpaid_sum": 0,
@@ -274,6 +275,7 @@ async def get_analytics():
 
         return {
             "active_period": True,
+            "period_name": period["period_name"] or "Aktif Dönem",
             "total_budget": total_budget,
             "paid_sum": paid_sum,
             "unpaid_sum": unpaid_sum,

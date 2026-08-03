@@ -12,11 +12,76 @@ let paidData = [];
 let unpaidData = [];
 
 document.addEventListener('DOMContentLoaded', async () => {
+    setupUploadZoneSettings();
     await initSettings();
     await loadAnalytics();
     await loadPaidList();
     await loadUnpaidList();
 });
+
+function setupUploadZoneSettings() {
+    const zone = document.getElementById('uploadZoneSettings');
+    const input = document.getElementById('fileInputSettings');
+    if (!zone || !input) return;
+
+    zone.addEventListener('click', () => input.click());
+
+    zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('dragover');
+    });
+
+    zone.addEventListener('dragleave', () => {
+        zone.classList.remove('dragover');
+    });
+
+    zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file) uploadFileSettings(file);
+    });
+
+    input.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) uploadFileSettings(file);
+    });
+}
+
+async function uploadFileSettings(file) {
+    const status = document.getElementById('uploadStatusSettings');
+    if (!status) return;
+
+    status.className = 'mt-4 p-3 rounded-xl text-sm text-center bg-blue-50 text-blue-700 font-semibold';
+    status.textContent = '⏳ Excel dosyası işleniyor ve yeni dönem başlatılıyor...';
+    status.classList.remove('hidden');
+
+    const rowsPerPage = document.getElementById('rowsPerPageInputSettings')?.value || 25;
+
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('period_name', `Maaş Dönemi - ${new Date().toLocaleDateString('tr-TR')}`);
+        formData.append('rows_per_page', rowsPerPage);
+
+        const result = await apiUpload('/api/admin/upload-excel', formData);
+        status.className = 'mt-4 p-3 rounded-xl text-sm text-center bg-green-50 text-green-700 font-bold';
+        status.textContent = `✅ ${result.message}`;
+
+        showToast('Yeni ödeme sezonu başarıyla başlatıldı!', 'success');
+
+        setTimeout(async () => {
+            status.classList.add('hidden');
+            await loadAnalytics();
+            await loadPaidList();
+            await loadUnpaidList();
+        }, 1200);
+    } catch (err) {
+        status.className = 'mt-4 p-3 rounded-xl text-sm text-center bg-red-50 text-red-700 font-bold';
+        status.textContent = `❌ ${err.message}`;
+        showToast(err.message, 'error');
+    }
+}
 
 async function initSettings() {
     try {
@@ -105,6 +170,17 @@ async function finishSeasonFromSettings() {
 async function loadAnalytics() {
     try {
         const data = await apiGet('/api/settings/analytics');
+
+        const activeBadge = document.getElementById('activePeriodBadgeSettings');
+        if (activeBadge) {
+            if (data.active_period) {
+                activeBadge.textContent = `✅ ${data.period_name || 'Aktif Sezon'}`;
+                activeBadge.className = 'text-xs px-3 py-1 rounded-full font-bold bg-green-100 text-green-800 border border-green-200';
+            } else {
+                activeBadge.textContent = '⚠️ Aktif Sezon Yok (Excel Yükleyin)';
+                activeBadge.className = 'text-xs px-3 py-1 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-200';
+            }
+        }
         
         document.getElementById('statTotalBudget').textContent = '₺' + data.total_budget.toLocaleString('tr-TR', {minimumFractionDigits:2});
         document.getElementById('statPaidSum').textContent = '₺' + data.paid_sum.toLocaleString('tr-TR', {minimumFractionDigits:2});

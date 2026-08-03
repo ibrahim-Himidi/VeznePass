@@ -87,6 +87,49 @@
 
     <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
+        <!-- ═══ 0. DÖNEM BAŞLAT / EXCEL YÜKLEME ALANI ═══ -->
+        <section id="uploadSectionSettings" class="glass-card p-6 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50/50 to-indigo-50/30">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl shadow-md">
+                        📁
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            Yeni Ödeme Sezonu / Dönem Başlat
+                        </h2>
+                        <p class="text-xs text-slate-500">Maaş listesini (.xlsx) yükleyerek doğrudan buradan yeni ödeme sezonunu başlatabilirsiniz.</p>
+                    </div>
+                </div>
+                <span id="activePeriodBadgeSettings" class="text-xs px-3 py-1 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                    ⚠️ Sezon Yok (Excel Yükleyin)
+                </span>
+            </div>
+
+            <!-- Sayfa Başına Satır Sayısı Seçeneği -->
+            <div class="mb-4 p-4 bg-white/80 border border-slate-200 rounded-xl flex flex-wrap items-center gap-4 shadow-xs">
+                <label for="rowsPerPageInputSettings" class="text-sm font-semibold text-slate-700 whitespace-nowrap">
+                    📄 Çıktıda Sayfa Başına Kaç Satır/Kişi Var?
+                </label>
+                <input type="number" id="rowsPerPageInputSettings" value="25" min="1" max="100" 
+                       class="w-24 px-3 py-1.5 border border-slate-300 rounded-lg text-center font-bold text-blue-900 focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+                <span class="text-xs text-slate-500">
+                    (Excel'inizde Sayfa/Satır sütunları yoksa, sistem bunu baz alarak otomatik sayfa ve satır numarası verir)
+                </span>
+            </div>
+
+            <div id="uploadZoneSettings" class="upload-zone bg-white/80 hover:bg-blue-50/50 transition cursor-pointer">
+                <svg class="w-12 h-12 mx-auto mb-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <p class="text-base font-semibold text-blue-700 mb-1">Excel dosyasını sürükleyip bırakın</p>
+                <p class="text-xs text-slate-500">veya tıklayarak seçin (.xlsx)</p>
+                <input type="file" id="fileInputSettings" accept=".xlsx,.xls" class="hidden">
+            </div>
+            <div id="uploadStatusSettings" class="hidden mt-4 p-3 rounded-xl text-sm text-center"></div>
+        </section>
+
         <!-- ═══ 1. SİSTEM ŞALTERLERİ VE AYARLAR ═══ -->
         <section class="glass-card rounded-2xl p-6 shadow-sm">
             <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
