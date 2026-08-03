@@ -253,10 +253,10 @@ async def mark_paid(queue_id: int) -> bool:
     """Sıradaki kişiyi ödendi olarak işaretler."""
     db = await get_db()
     try:
-        # Queue'yu COMPLETED yap
+        # Queue'yu COMPLETED yap (Hem WAITING hem CALLED olan kişiler ödendi olarak işaretlenebilir)
         cursor = await db.execute(
             """UPDATE queue SET status = 'COMPLETED', completed_at = CURRENT_TIMESTAMP
-               WHERE id = ? AND status = 'CALLED'""",
+               WHERE id = ? AND status IN ('WAITING', 'CALLED')""",
             (queue_id,)
         )
         if cursor.rowcount == 0:
@@ -280,7 +280,7 @@ async def skip_current(queue_id: int) -> bool:
     try:
         cursor = await db.execute(
             """UPDATE queue SET status = 'SKIPPED', completed_at = CURRENT_TIMESTAMP
-               WHERE id = ? AND status = 'CALLED'""",
+               WHERE id = ? AND status IN ('WAITING', 'CALLED')""",
             (queue_id,)
         )
         if cursor.rowcount == 0:
