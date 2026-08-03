@@ -35,7 +35,7 @@
                 </div>
             </div>
             <!-- İstatistikler ve Aksiyonlar -->
-            <div class="flex items-center gap-6">
+            <div class="flex items-center gap-4">
                 <div id="headerStats" class="flex gap-4 text-sm">
                     <div class="text-center"><span id="statTotal" class="font-bold text-blue-600">0</span><br><span
                             class="text-xs text-slate-400">Toplam</span></div>
@@ -46,12 +46,14 @@
                     <div class="text-center"><span id="statPending" class="font-bold text-yellow-600">0</span><br><span
                             class="text-xs text-slate-400">Bekleyen</span></div>
                 </div>
+
+                <a href="/admin/settings"
+                    class="btn bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 text-xs py-1.5 px-3 flex items-center gap-1.5 font-semibold transition"
+                    title="Ayarlar ve Analiz Paneli">
+                    ⚙️ Ayarlar & Analiz
+                </a>
+
                 <div id="headerActions" class="hidden flex items-center gap-2 border-l pl-4 border-slate-200">
-                    <a href="/admin/settings"
-                        class="btn bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 text-xs py-1.5 px-3 flex items-center gap-1.5 font-semibold transition"
-                        title="Ayarlar ve Analiz Paneli">
-                        ⚙️ Ayarlar & Analiz
-                    </a>
                     <button onclick="downloadReport()"
                         class="btn btn-outline text-xs py-1.5 px-3 flex items-center gap-1.5"
                         title="Güncel Excel Raporu İndir">
@@ -74,7 +76,13 @@
         <section id="uploadSection">
             <div class="card mb-6">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-xl font-bold text-blue-900">📁 Dönem Başlat</h2>
+                    <h2 class="text-xl font-bold text-blue-900 flex items-center gap-2">
+                        📁 Dönem Başlat
+                    </h2>
+                    <a href="/admin/settings"
+                       class="btn bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 text-xs py-2 px-4 rounded-xl flex items-center gap-2 font-bold transition shadow-xs">
+                        ⚙️ Ayarlar & Analiz Paneline Git →
+                    </a>
                 </div>
 
 
