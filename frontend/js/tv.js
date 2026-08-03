@@ -50,8 +50,8 @@ function connectWebSocket() {
             if (event.data === 'pong') return;
             try {
                 const data = JSON.parse(event.data);
-                if (data.type === 'PERIOD_CLOSED' || data.period_closed) {
-                    window.location.reload();
+                if (data.type === 'PERIOD_CLOSED') {
+                    updateTV({ period_closed: true });
                     return;
                 }
                 updateTV(data);

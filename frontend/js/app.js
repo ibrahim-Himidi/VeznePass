@@ -247,8 +247,7 @@ function startWebSocket() {
             try {
                 const data = JSON.parse(event.data);
                 if (data.period_closed || data.type === 'PERIOD_CLOSED') {
-                    localStorage.removeItem('queue_ticket_id');
-                    window.location.reload();
+                    showNoPeriodView();
                     return;
                 }
 
