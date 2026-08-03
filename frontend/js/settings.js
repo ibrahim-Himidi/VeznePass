@@ -79,6 +79,29 @@ async function toggleQueue(enabled) {
     }
 }
 
+async function finishSeasonFromSettings() {
+    const confirmAction = confirm("⚠️ DİKKAT: Ödeme sezonu kapatıldığında güncel tüm veriler Excel dosyası olarak indirilecek ve veritabanı tamamen sıfırlanacaktır.\n\nDevam etmek istiyor musunuz?");
+    if (!confirmAction) return;
+
+    // Excel raporunu indir
+    window.location.href = '/api/admin/export-excel';
+
+    setTimeout(async () => {
+        if (confirm("Excel raporu indirildi. Sezonu sonlandırıp tüm verileri sıfırlamayı onaylıyor musunuz?")) {
+            try {
+                await apiPost('/api/admin/close-period');
+                showToast('Ödeme sezonu başarıyla bitirildi ve veriler temizlendi ✅', 'success');
+                // Verileri ve tabloları anında sıfırla
+                await loadAnalytics();
+                await loadPaidList();
+                await loadUnpaidList();
+            } catch (err) {
+                showToast('Sezon kapatılamadı: ' + err.message, 'error');
+            }
+        }
+    }, 1500);
+}
+
 async function loadAnalytics() {
     try {
         const data = await apiGet('/api/settings/analytics');

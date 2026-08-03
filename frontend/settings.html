@@ -93,7 +93,7 @@
                 <span>🎛️</span> Sistem Şalterleri
             </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- TV Ekranı Şalteri -->
                 <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-xs flex flex-col justify-between">
                     <div class="flex items-start justify-between mb-3">
@@ -135,6 +135,27 @@
                             <input type="checkbox" id="queueToggle" onchange="toggleQueue(this.checked)">
                             <span class="slider"></span>
                         </label>
+                    </div>
+                </div>
+
+                <!-- Ödeme Sezonunu Bitir Card -->
+                <div class="p-4 rounded-xl border border-red-200 bg-red-50/50 hover:border-red-300 transition shadow-xs flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-xl">
+                                🛑
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-red-900 text-sm">Ödeme Sezonunu Bitir</h3>
+                                <p class="text-xs text-red-600 mt-0.5">Raporu Excel olarak indirir ve sezonu sıfırlar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-red-100">
+                        <span class="text-xs font-semibold text-red-700">Excel & Sıfırlama</span>
+                        <button onclick="finishSeasonFromSettings()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center gap-1">
+                            📥 Sezonu Bitir
+                        </button>
                     </div>
                 </div>
             </div>

@@ -172,7 +172,7 @@ async def generate_test_data() -> Tuple[int, str]:
 
 
 async def close_active_period() -> bool:
-    """Aktif ödeme dönemini kapatır ve mevcut tüm aktif sıraları temizler."""
+    """Aktif ödeme dönemini kapatır ve tüm sıralar ile çalışan verilerini temizler."""
     db = await get_db()
     try:
         # Mevcut aktif dönemi al
@@ -181,11 +181,12 @@ async def close_active_period() -> bool:
         
         for p in active_periods:
             pid = p["id"]
-            # O dönemin sırasını sil
+            # O dönemin sırasını ve çalışanlarını sil
             await db.execute(
                 "DELETE FROM queue WHERE employee_id IN (SELECT id FROM employees WHERE period_id = ?)",
                 (pid,)
             )
+            await db.execute("DELETE FROM employees WHERE period_id = ?", (pid,))
 
         # Dönemi deaktif et
         await db.execute("UPDATE payroll_periods SET is_active = 0 WHERE is_active = 1")

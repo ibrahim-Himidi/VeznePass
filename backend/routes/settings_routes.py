@@ -70,6 +70,11 @@ async def get_paid_list(q: str = Query("", description="Arama terimi")):
     """Ödemesi tamamlanmış çalışanların listesini ve detaylarını getirir."""
     db = await get_db()
     try:
+        cursor = await db.execute("SELECT id FROM payroll_periods WHERE is_active = 1 LIMIT 1")
+        period = await cursor.fetchone()
+        if not period:
+            return {"total_count": 0, "total_sum": 0, "items": []}
+
         query = """
             SELECT 
                 e.id as employee_id,
@@ -84,9 +89,9 @@ async def get_paid_list(q: str = Query("", description="Arama terimi")):
                 q.created_at as queue_created_at
             FROM employees e
             LEFT JOIN queue q ON e.id = q.employee_id
-            WHERE e.status = 'PAID'
+            WHERE e.period_id = ? AND e.status = 'PAID'
         """
-        params = []
+        params = [period["id"]]
         if q.strip():
             query += " AND (e.full_name LIKE ? OR e.tc_last4 LIKE ? OR q.queue_number LIKE ?)"
             term = f"%{q.strip()}%"
@@ -126,6 +131,11 @@ async def get_unpaid_list(q: str = Query("", description="Arama terimi")):
     """Henüz ödeme almamış tüm çalışanların listesi (Sıradakiler ve Sıra Almayanlar)."""
     db = await get_db()
     try:
+        cursor = await db.execute("SELECT id FROM payroll_periods WHERE is_active = 1 LIMIT 1")
+        period = await cursor.fetchone()
+        if not period:
+            return {"total_count": 0, "total_sum": 0, "items": []}
+
         query = """
             SELECT 
                 e.id as employee_id,
@@ -141,9 +151,9 @@ async def get_unpaid_list(q: str = Query("", description="Arama terimi")):
                 q.created_at as queue_created_at
             FROM employees e
             LEFT JOIN queue q ON e.id = q.employee_id
-            WHERE e.status != 'PAID'
+            WHERE e.period_id = ? AND e.status != 'PAID'
         """
-        params = []
+        params = [period["id"]]
         if q.strip():
             query += " AND (e.full_name LIKE ? OR e.tc_last4 LIKE ? OR q.queue_number LIKE ?)"
             term = f"%{q.strip()}%"
