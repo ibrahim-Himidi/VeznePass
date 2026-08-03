@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli — Maaş Sıra Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-blue-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+
+
+                <div>
+                    <h1 class="text-lg font-bold text-blue-900">Vezne Paneli</h1>
+                    <p class="text-xs text-slate-500">Maaş Sıra Yönetim Sistemi</p>
+                </div>
+            </div>
+            <!-- İstatistikler ve Aksiyonlar -->
+            <div class="flex items-center gap-6">
+                <div id="headerStats" class="flex gap-4 text-sm">
+                    <div class="text-center"><span id="statTotal" class="font-bold text-blue-600">0</span><br><span
+                            class="text-xs text-slate-400">Toplam</span></div>
+                    <div class="text-center"><span id="statQueue" class="font-bold text-blue-600">0</span><br><span
+                            class="text-xs text-slate-400">Sırada</span></div>
+                    <div class="text-center"><span id="statPaid" class="font-bold text-green-600">0</span><br><span
+                            class="text-xs text-slate-400">Ödenen</span></div>
+                    <div class="text-center"><span id="statPending" class="font-bold text-yellow-600">0</span><br><span
+                            class="text-xs text-slate-400">Bekleyen</span></div>
+                </div>
+                <div id="headerActions" class="hidden flex items-center gap-2 border-l pl-4 border-slate-200">
+                    <button onclick="downloadReport()"
+                        class="btn btn-outline text-xs py-1.5 px-3 flex items-center gap-1.5"
+                        title="Güncel Excel Raporu İndir">
+                        📥 Excel İndir
+                    </button>
+                    <button onclick="confirmClosePeriod()"
+                        class="btn btn-danger text-xs py-1.5 px-3 flex items-center gap-1.5"
+                        title="Mevcut Ödeme Sezonunu Bitir">
+                        🏁 Dönemi Bitir
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <!-- ═══ EXCEL YÜKLEME (Dönem yokken gösterilir) ═══ -->
+        <section id="uploadSection">
+            <div class="card mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-blue-900">📁 Dönem Başlat</h2>
+                </div>
+
+
+                <!-- Sayfa Başına Satır Sayısı Seçeneği -->
+                <div class="mb-4 p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-4">
+                    <label for="rowsPerPageInput" class="text-sm font-semibold text-slate-700 whitespace-nowrap">
+                        📄 Çıktıda Sayfa Başına Kaç Satır/Kişi Var?
+                    </label>
+                    <input type="number" id="rowsPerPageInput" value="25" min="1" max="100" 
+                           class="w-24 px-3 py-1.5 border border-slate-300 rounded-lg text-center font-bold text-blue-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <span class="text-xs text-slate-500">
+                        (Excel'inizde Sayfa/Satır sütunları yoksa, sistem bunu baz alarak otomatik sayfa ve satır numarası verir)
+                    </span>
+                </div>
+
+                <div id="uploadZone" class="upload-zone">
+
+                    <svg class="w-12 h-12 mx-auto mb-3 text-blue-300" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p class="text-lg font-semibold text-blue-700 mb-1">Excel dosyasını sürükleyip bırakın</p>
+                    <p class="text-sm text-slate-500">veya tıklayarak seçin (.xlsx)</p>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls" class="hidden">
+                </div>
+                <div id="uploadStatus" class="hidden mt-4 p-3 rounded-xl text-sm text-center"></div>
+            </div>
+        </section>
+
+        <!-- ═══ ANA İŞLEM ALANI ═══ -->
+        <section id="mainSection" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Sol: Sıra İşlem Alanı -->
+                <div class="lg:col-span-2 space-y-4">
+                    <!-- Dev Buton -->
+                    <button id="callNextBtn" onclick="callNext()" class="btn-mega">
+                        📢 SIRADAKİNİ ÇAĞIR
+                    </button>
+
+                    <!-- İşlem Kartı -->
+                    <div id="processingCard" class="processing-card hidden">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-sm font-semibold text-blue-500 uppercase tracking-widest">Şu An İşlem
+                                    Gören</p>
+                                <div class="flex items-center gap-3 mt-1">
+                                    <span id="procQueueNumber" class="queue-number-display text-4xl">—</span>
+                                </div>
+                            </div>
+                            <div class="badge badge-called">ÇAĞRILDI</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wide">Ad Soyad</p>
+                                <p id="procName" class="name text-xl">—</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 uppercase tracking-wide">Maaş Tutarı</p>
+                                <p id="procAmount" class="amount text-xl">—</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 mb-6">
+                            <div id="procPageInfo" class="page-info">
+                                📄 Sayfa: <span id="procPageNo" class="font-bold">—</span> &nbsp;|&nbsp; Satır: <span id="procLineNo" class="font-bold">—</span>
+                            </div>
+                            <div class="text-sm text-slate-500">
+                                TC: <span id="procTc" class="font-mono font-bold">—</span>
+                            </div>
+
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button id="markPaidBtn" onclick="markPaid()" class="btn btn-success btn-lg flex-1">
+                                ✅ ÖDENDİ
+                            </button>
+                            <button id="skipBtn" onclick="skipCurrent()" class="btn btn-danger btn-lg flex-1">
+                                ⏭ GELMEYENİ ATLA
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Boş Durum -->
+                    <div id="emptyProcessing" class="card empty-state">
+                        <div class="text-4xl mb-3">📋</div>
+                        <p class="text-lg font-semibold text-slate-600">Henüz kimse çağrılmadı</p>
+                        <p class="text-sm text-slate-400 mt-1">"Sıradakini Çağır" butonuna basın</p>
+                    </div>
+                </div>
+
+                <!-- Sağ: Arama ve Listeler -->
+                <div class="space-y-4">
+                    <!-- Arama -->
+                    <div class="search-bar">
+                        <svg class="search-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="searchInput" class="input-field" style="padding-left:44px"
+                            placeholder="Ad, soyad veya TC ara...">
+                    </div>
+
+                    <!-- Tab'lar -->
+                    <div class="tabs">
+                        <button class="tab active" data-tab="queue" onclick="switchTab('queue')">🎫 Sıradakiler</button>
+                        <button class="tab" data-tab="noqueue" onclick="switchTab('noqueue')">👥 Sıra
+                            Almayanlar</button>
+                    </div>
+
+                    <!-- Sıradakiler Listesi -->
+                    <div id="queueListPanel" class="card" style="max-height:60vh;overflow-y:auto;">
+                        <div id="queueList" class="space-y-1">
+                            <div class="empty-state py-8">
+                                <p class="text-sm text-slate-400">Sırada kimse yok</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sıra Almayanlar Listesi -->
+                    <div id="noQueueListPanel" class="card hidden" style="max-height:60vh;overflow-y:auto;">
+                        <div id="noQueueList" class="space-y-1">
+                            <div class="empty-state py-8">
+                                <p class="text-sm text-slate-400">Tüm çalışanlar sıra almış</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>

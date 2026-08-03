@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sıra Ekranı — Bekleme Salonu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { overflow: hidden; cursor: none; }
+    </style>
+</head>
+<body class="tv-screen">
+
+    <div class="h-screen flex">
+        <!-- Sol: Ana Sıra Numarası -->
+        <div class="flex-1 flex flex-col items-center justify-center relative">
+            <!-- Üst: Başlık -->
+            <div class="absolute top-8 left-0 right-0 text-center">
+                <p class="tv-label">Şu An Çağrılan</p>
+            </div>
+
+            <!-- Orta: Dev Numara -->
+            <div id="currentNumberContainer" class="text-center">
+                <div id="currentNumber" class="tv-current-number animate-pulse-glow">—</div>
+                <p id="currentName" class="text-3xl font-light text-white/50 mt-4"></p>
+            </div>
+
+            <!-- Alt: Saat -->
+            <div class="absolute bottom-8 left-0 right-0 text-center">
+                <div id="clock" class="tv-clock">00:00</div>
+            </div>
+        </div>
+
+        <!-- Sağ: Son Çağrılanlar -->
+        <div class="w-80 bg-white/5 backdrop-blur-sm border-l border-white/10 flex flex-col">
+            <div class="p-6 border-b border-white/10">
+                <h2 class="text-xl font-bold text-white/70 uppercase tracking-widest">Son Çağrılanlar</h2>
+            </div>
+            <div id="recentList" class="flex-1 flex flex-col">
+                <div class="tv-recent-item">
+                    <span class="number">—</span>
+                    <span class="text-white/40">Henüz çağrılan yok</span>
+                </div>
+            </div>
+
+            <!-- Şirket Logosu / Bilgi -->
+            <div class="p-6 border-t border-white/10 text-center">
+                <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                </div>
+                <p class="text-sm text-white/30">Maaş Dağıtım Sistemi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ses -->
+    <audio id="chimeSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1iZmlubW1qY15ZWFpcYGVqb3J0dHFtaWRgXVxcXmFlaGtub3BwcG5rZ2RiYGBgYWNlaGprbW5vcHBvbW1ramppaWlpa2tsbW5ub29ubm1saGhoZ2hoa2xtbm9wb29ubWxramloaGhpa2xub29wcXBvbm1samloZmZnaWttb3BxcnJxcG5samhnZWRkaGptcHFzc3RzcXBuamhmZGNkaGpucHJ0dXV0c3FuamhmZGNkaGxwcnR2dnV0cnBsaWdlZGVoa25xdHZ3d3Z0cnBtamhmZWZob3N2eHl5eHZ0cnBtamhmZg==" type="audio/wav">
+    </audio>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/tv.js"></script>
+</body>
+</html>

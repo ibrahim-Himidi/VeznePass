@@ -1,0 +1,641 @@
+/* ── Maaş Sıra Yönetim Sistemi — Özel Stiller ── */
+/* Mavi-Beyaz renk teması */
+
+:root {
+    --primary: #1E40AF;
+    --primary-light: #3B82F6;
+    --primary-lighter: #60A5FA;
+    --primary-lightest: #93C5FD;
+    --accent: #DBEAFE;
+    --bg: #F0F7FF;
+    --white: #FFFFFF;
+    --text-dark: #1E3A5F;
+    --text-muted: #64748B;
+    --text-light: #94A3B8;
+    --border: #CBD5E1;
+    --shadow: rgba(30, 64, 175, 0.1);
+    --shadow-lg: rgba(30, 64, 175, 0.15);
+    --danger: #DC2626;
+    --success: #16A34A;
+    --warning: #F59E0B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* ── RTL Desteği ── */
+[dir="rtl"] {
+    font-family: 'Noto Sans Arabic', 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+[dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
+
+/* ── Animasyonlar ── */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-blue {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+    50% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes number-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease-out; }
+.animate-slide-up { animation: slideUp 0.6s ease-out; }
+.animate-pulse-blue { animation: pulse-blue 2s infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s infinite; }
+.animate-shake { animation: shake 0.5s ease-in-out; }
+.animate-number-pop { animation: number-pop 0.5s ease-out; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ── Genel Buton Stilleri ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+}
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #16A34A, #22C55E);
+    color: white;
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+}
+.btn-success:hover {
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #DC2626, #EF4444);
+    color: white;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+.btn-danger:hover {
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary-light);
+}
+.btn-outline:hover {
+    background: var(--accent);
+    border-color: var(--primary);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 16px;
+}
+.btn-ghost:hover { background: var(--accent); color: var(--primary); }
+
+.btn-lg {
+    padding: 20px 40px;
+    font-size: 1.25rem;
+    border-radius: 16px;
+}
+
+.btn-xl {
+    padding: 24px 48px;
+    font-size: 1.5rem;
+    border-radius: 20px;
+}
+
+/* ── Kart Stilleri ── */
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 20px var(--shadow);
+    border: 1px solid rgba(203, 213, 225, 0.3);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 30px var(--shadow-lg);
+}
+
+.card-glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ── Input Stilleri ── */
+.input-field {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.input-field:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.input-field::placeholder {
+    color: var(--text-light);
+}
+
+.input-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+/* ── Sıra Numarası Gösterimi ── */
+.queue-number-display {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-align: center;
+    letter-spacing: 4px;
+    line-height: 1;
+}
+
+.queue-number-display.large {
+    font-size: 6rem;
+}
+
+.queue-number-display.xlarge {
+    font-size: 10rem;
+}
+
+/* ── Durum Rozetleri ── */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.badge-waiting {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.badge-called {
+    background: #FEF3C7;
+    color: #92400E;
+    animation: pulse-blue 2s infinite;
+}
+
+.badge-completed {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.badge-skipped {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+/* ── Stat Kartları ── */
+.stat-card {
+    text-align: center;
+    padding: 16px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ── Dil Seçici ── */
+.lang-switcher {
+    display: flex;
+    gap: 4px;
+    background: var(--accent);
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.lang-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+    background: var(--white);
+    color: var(--primary);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.lang-btn:hover:not(.active) {
+    color: var(--primary);
+}
+
+/* ── TV Ekranı Stilleri ── */
+.tv-screen {
+    background: linear-gradient(135deg, #0F172A, #1E3A5F);
+    color: white;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.tv-current-number {
+    font-size: 14rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 60px rgba(59, 130, 246, 0.5);
+    letter-spacing: 10px;
+    line-height: 1;
+}
+
+.tv-label {
+    font-size: 2rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 8px;
+}
+
+.tv-recent-item {
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.tv-recent-item .number {
+    color: var(--primary-lighter);
+    font-size: 2rem;
+    font-weight: 800;
+    min-width: 120px;
+}
+
+.tv-clock {
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 4px;
+}
+
+/* ── Excel Yükleme Alanı ── */
+.upload-zone {
+    border: 3px dashed var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: rgba(219, 234, 254, 0.3);
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--primary-light);
+    background: var(--accent);
+}
+
+.upload-zone.dragover {
+    transform: scale(1.02);
+}
+
+/* ── Listeler ── */
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.3);
+    transition: all 0.2s ease;
+}
+
+.list-item:hover {
+    background: var(--accent);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+/* ── Arama Çubuğu ── */
+.search-bar {
+    position: relative;
+}
+
+.search-bar input {
+    padding-left: 44px;
+}
+
+[dir="rtl"] .search-bar input {
+    padding-left: 18px;
+    padding-right: 44px;
+}
+
+.search-bar .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+[dir="rtl"] .search-bar .search-icon {
+    left: auto;
+    right: 14px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-lightest);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-lighter);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .queue-number-display { font-size: 3rem; }
+    .queue-number-display.large { font-size: 4rem; }
+    .btn-xl { padding: 18px 32px; font-size: 1.2rem; }
+    .card { padding: 16px; }
+    .tv-current-number { font-size: 8rem; }
+}
+
+@media (max-width: 480px) {
+    .queue-number-display { font-size: 2.5rem; }
+    .btn-lg { padding: 14px 28px; font-size: 1rem; }
+}
+
+/* ── Yükleniyor Göstergesi ── */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--accent);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Toast Bildirimi ── */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    z-index: 9999;
+    animation: slideUp 0.3s ease-out;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+[dir="rtl"] .toast {
+    right: auto;
+    left: 20px;
+}
+
+.toast-success {
+    background: #166534;
+    color: white;
+}
+
+.toast-error {
+    background: #991B1B;
+    color: white;
+}
+
+.toast-info {
+    background: var(--primary);
+    color: white;
+}
+
+/* ── Çağrı Ekranı (CALLED durumu) ── */
+.called-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.called-overlay .queue-number-display {
+    color: white;
+    font-size: 8rem;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+}
+
+/* ── Dev Buton (Admin) ── */
+.btn-mega {
+    width: 100%;
+    padding: 32px;
+    font-size: 1.75rem;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--primary), #1E3A8A);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(30, 64, 175, 0.4);
+    transition: all 0.3s ease;
+    font-weight: 800;
+}
+
+.btn-mega:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(30, 64, 175, 0.5);
+}
+
+.btn-mega:active {
+    transform: translateY(0);
+}
+
+/* ── İşlem Kartı (Admin çağrılan kişi bilgisi) ── */
+.processing-card {
+    background: linear-gradient(135deg, var(--accent), var(--white));
+    border: 2px solid var(--primary-lighter);
+    border-radius: 20px;
+    padding: 32px;
+}
+
+.processing-card .name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.processing-card .amount {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-dark);
+}
+
+.processing-card .page-info {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-light);
+    background: var(--accent);
+    padding: 12px 24px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* ── Boş Durum ── */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.empty-state svg, .empty-state .icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* ── Tab Yapısı ── */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid var(--border);
+    gap: 4px;
+}
+
+.tab {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.tab:hover:not(.active) {
+    color: var(--text-dark);
+    border-bottom-color: var(--primary-lightest);
+}
