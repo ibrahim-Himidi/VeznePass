@@ -7,6 +7,8 @@ from backend.models import TakeNumberRequest, TakeNumberResponse, QueueStatusRes
 from backend.services import queue_service
 from backend.services.websocket_manager import manager
 
+from backend.routes.settings_routes import fetch_settings_dict
+
 router = APIRouter(prefix="/api/queue", tags=["queue"])
 
 
@@ -14,10 +16,15 @@ router = APIRouter(prefix="/api/queue", tags=["queue"])
 async def take_number(req: TakeNumberRequest):
     """
     Çalışan sıra alır.
+    - Sistem sıra alımına açık mı kontrol eder
     - Çalışanı doğrular
     - Zaten sırada ise mevcut sırasını döner (mükerrer engeli)
     - Yeni sıra numarası üretir
     """
+    settings = await fetch_settings_dict()
+    if not settings.get("queue_enabled", True):
+        raise HTTPException(status_code=400, detail="Sıra alma sistemi geçici olarak kapatılmıştır.")
+
     # Çalışanı bul
     employee = await queue_service.find_employee(req.full_name, req.tc_last4)
     if not employee:

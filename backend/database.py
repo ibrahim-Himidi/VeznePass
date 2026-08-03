@@ -58,6 +58,16 @@ async def init_db():
                 completed_at TIMESTAMP,
                 FOREIGN KEY(employee_id) REFERENCES employees(id)
             );
+
+            -- Sistem Ayarları Tablosu
+            CREATE TABLE IF NOT EXISTS system_settings (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            );
+
+            INSERT OR IGNORE INTO system_settings (key, value) VALUES ('tv_enabled', '1');
+            INSERT OR IGNORE INTO system_settings (key, value) VALUES ('queue_enabled', '1');
+            INSERT OR IGNORE INTO system_settings (key, value) VALUES ('face_rec_mode', 'SIMULATION');
         """)
         await db.commit()
     finally:

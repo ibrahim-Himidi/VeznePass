@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 import os
 
 from backend.database import init_db
-from backend.routes import queue_routes, admin_routes, tv_routes
+from backend.routes import queue_routes, admin_routes, tv_routes, settings_routes
 
 
 @asynccontextmanager
@@ -43,6 +43,7 @@ app.add_middleware(
 app.include_router(queue_routes.router)
 app.include_router(admin_routes.router)
 app.include_router(tv_routes.router)
+app.include_router(settings_routes.router)
 
 # Statik dosya sunumu
 FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
@@ -64,6 +65,13 @@ async def serve_index():
 async def serve_admin():
     """Admin/Vezne ekranı."""
     return FileResponse(os.path.join(FRONTEND_DIR, "admin.html"))
+
+
+@app.get("/admin/settings")
+@app.get("/settings")
+async def serve_settings():
+    """Admin Ayarlar & Analiz ekranı."""
+    return FileResponse(os.path.join(FRONTEND_DIR, "settings.html"))
 
 
 @app.get("/tv")

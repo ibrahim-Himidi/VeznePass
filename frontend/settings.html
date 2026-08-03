@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar & Analiz — VeznePass Maaş Sıra Sistemi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .switch-toggle {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+        .switch-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1;
+            transition: .3s;
+            border-radius: 28px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+        .face-scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, transparent);
+            animation: scan 2s infinite ease-in-out;
+            box-shadow: 0 0 12px #3b82f6;
+        }
+        @keyframes scan {
+            0% { top: 10%; }
+            50% { top: 85%; }
+            100% { top: 10%; }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white/85 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="/admin" class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md hover:scale-105 transition-transform" title="Vezne Ekranına Dön">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </a>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        ⚙️ Ayarlar & Analiz Paneli
+                    </h1>
+                    <p class="text-xs text-slate-500">Sistem Şalterleri, Ödeme İstatistikleri & Yüz Tanıma Modu</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="/admin" class="btn bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
+                    🖥️ Vezne Paneli
+                </a>
+                <a href="/tv" target="_blank" class="btn bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
+                    📺 TV Canlı Yayın
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- ═══ 1. SİSTEM ŞALTERLERİ VE AYARLAR ═══ -->
+        <section class="glass-card rounded-2xl p-6 shadow-sm">
+            <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span>🎛️</span> Sistem Şalterleri ve Mod Kontrolleri
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- TV Ekranı Şalteri -->
+                <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-xs flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                                📺
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">TV Ekranı Yayını</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Bekleme salonu ekranını açık/kapalı yapar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <span id="tvStatusBadge" class="text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-700">YAYINDA</span>
+                        <label class="switch-toggle">
+                            <input type="checkbox" id="tvToggle" onchange="toggleTV(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Sıra Alma Şalteri -->
+                <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-xs flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                                🎫
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">Sıra Alma Sistemi</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Çalışanların sıra almasını durdurur/açar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <span id="queueStatusBadge" class="text-xs px-2.5 py-1 rounded-full font-bold bg-green-100 text-green-700">AKTİF</span>
+                        <label class="switch-toggle">
+                            <input type="checkbox" id="queueToggle" onchange="toggleQueue(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Yüz Tanıma Entegrasyonu -->
+                <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-xs flex flex-col justify-between">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                                📷
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-sm">Yüz Tanıma Entegrasyonu</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Vezne ödemelerinde yüz doğrulama modu.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <div class="flex items-center justify-between gap-2">
+                            <select id="faceRecModeSelect" onchange="changeFaceRecMode(this.value)" class="text-xs font-semibold px-3 py-1.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-700 focus:ring-2 focus:ring-purple-500 focus:outline-none flex-1">
+                                <option value="OFF">❌ Pasif (Kapalı)</option>
+                                <option value="SIMULATION">🔮 Simülasyon Modu</option>
+                                <option value="ACTIVE">📷 Canlı Kamera Doğrulama</option>
+                            </select>
+                            <button onclick="openFaceTestModal()" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-lg transition shadow-xs">
+                                Test Et
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ 2. FİNANSAL İLERLEME VE PERFORMANS KARTLARI ═══ -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Toplam Bütçe -->
+            <div class="glass-card p-5 rounded-2xl">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Toplam Ödeme Bütçesi</p>
+                <h3 id="statTotalBudget" class="text-2xl font-black text-slate-900 mt-1">₺0</h3>
+                <div class="mt-2 text-xs text-slate-500 flex items-center gap-1">
+                    👥 Toplam <span id="statTotalEmp" class="font-bold text-slate-700">0</span> Çalışan
+                </div>
+            </div>
+
+            <!-- Dağıtılan Tutar -->
+            <div class="glass-card p-5 rounded-2xl border-l-4 border-l-green-500">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ödenen Toplam Tutar</p>
+                <h3 id="statPaidSum" class="text-2xl font-black text-green-600 mt-1">₺0</h3>
+                <div class="mt-2 text-xs text-slate-500 flex items-center gap-1">
+                    ✅ <span id="statPaidEmp" class="font-bold text-green-700">0</span> Kişiye Ödeme Yapıldı
+                </div>
+            </div>
+
+            <!-- Kalan Tutar -->
+            <div class="glass-card p-5 rounded-2xl border-l-4 border-l-amber-500">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Kalan Bekleyen Tutar</p>
+                <h3 id="statUnpaidSum" class="text-2xl font-black text-amber-600 mt-1">₺0</h3>
+                <div class="mt-2 text-xs text-slate-500 flex items-center gap-1">
+                    ⏳ <span id="statUnpaidEmp" class="font-bold text-amber-700">0</span> Kişi Bekliyor
+                </div>
+            </div>
+
+            <!-- Bütçe Dağıtım Oranı -->
+            <div class="glass-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tamamlanma Oranı</p>
+                    <span id="statCompletionPct" class="text-sm font-black text-blue-600">%0</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3.5 mt-2 overflow-hidden">
+                    <div id="statProgressBar" class="bg-gradient-to-r from-blue-500 to-green-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="mt-2 text-xs text-slate-400 flex items-center justify-between">
+                    <span>Ort. Bekleme: <strong id="statAvgWait" class="text-slate-700">0 dk</strong></span>
+                    <span>Ort. İşlem: <strong id="statAvgProc" class="text-slate-700">0 dk</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ 3. ÖDEME DETAYLARI VE ANALİZ SEKMELERİ ═══ -->
+        <section class="glass-card rounded-2xl p-6">
+            <!-- Tab Başlıkları & Arama -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                <div class="flex gap-2">
+                    <button id="tabPaidBtn" onclick="switchSettingsTab('paid')" class="px-4 py-2 rounded-xl font-semibold text-sm transition bg-blue-600 text-white shadow-sm flex items-center gap-2">
+                        ✅ Ödenenler Listesi (<span id="paidTabCount">0</span>)
+                    </button>
+                    <button id="tabUnpaidBtn" onclick="switchSettingsTab('unpaid')" class="px-4 py-2 rounded-xl font-semibold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2">
+                        ⏳ Ödeme Almayanlar (<span id="unpaidTabCount">0</span>)
+                    </button>
+                    <button id="tabAnalyticsBtn" onclick="switchSettingsTab('analytics')" class="px-4 py-2 rounded-xl font-semibold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2">
+                        📊 Detaylı Analiz & Saatlik Grafikler
+                    </button>
+                </div>
+
+                <!-- Arama Kutusu -->
+                <div id="searchContainer" class="relative w-full md:w-72">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="tabSearchInput" oninput="onTabSearch(this.value)" placeholder="İsim, TC veya Sıra No ara..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Tab 1: Ödenenler Listesi -->
+            <div id="panelPaid" class="mt-4 overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-600">
+                    <thead class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider rounded-lg">
+                        <tr>
+                            <th class="p-3 rounded-l-lg">Sıra No</th>
+                            <th class="p-3">Ad Soyad</th>
+                            <th class="p-3">TC Son 4</th>
+                            <th class="p-3">Sayfa / Satır</th>
+                            <th class="p-3">Maaş Tutarı</th>
+                            <th class="p-3 rounded-r-lg">Ödeme Saati</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paidTableBody" class="divide-y divide-slate-100">
+                        <tr>
+                            <td colspan="6" class="text-center py-8 text-slate-400">Yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tab 2: Ödeme Almayanlar Listesi -->
+            <div id="panelUnpaid" class="mt-4 hidden overflow-x-auto">
+                <table class="w-full text-left text-xs text-slate-600">
+                    <thead class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider rounded-lg">
+                        <tr>
+                            <th class="p-3 rounded-l-lg">Durum</th>
+                            <th class="p-3">Ad Soyad</th>
+                            <th class="p-3">TC Son 4</th>
+                            <th class="p-3">Sayfa / Satır</th>
+                            <th class="p-3">Maaş Tutarı</th>
+                            <th class="p-3 rounded-r-lg">Sıra No</th>
+                        </tr>
+                    </thead>
+                    <tbody id="unpaidTableBody" class="divide-y divide-slate-100">
+                        <tr>
+                            <td colspan="6" class="text-center py-8 text-slate-400">Yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tab 3: Analiz & Grafikler -->
+            <div id="panelAnalytics" class="mt-6 hidden space-y-6">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span>📈</span> Saatlik Ödeme İşlem Yoğunluğu
+                    </h3>
+                    <div id="hourlyChartContainer" class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+                        <p class="text-xs text-slate-400 text-center py-4">İşlem verisi yükleniyor...</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ═══ YÜZ TANIMA TEST MODALI ═══ -->
+    <div id="faceTestModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-3xl p-6 max-w-md w-full mx-4 shadow-2xl relative border border-slate-100">
+            <button onclick="closeFaceTestModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold text-xl">✕</button>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                📸 Yüz Tanıma Simülatörü
+            </h3>
+            <p class="text-xs text-slate-500 mb-4">Vezne ödeme anındaki canlı yüz tarama ve kimlik eşleştirme ekranı</p>
+
+            <!-- Kamera Ekranı / Simülatörü -->
+            <div class="relative w-full h-64 bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center border-2 border-purple-500/50 shadow-inner">
+                <div class="face-scanner-line"></div>
+                <!-- Yüz Çerçevesi -->
+                <div class="w-40 h-48 border-2 border-dashed border-purple-400/80 rounded-3xl flex items-center justify-center relative">
+                    <span class="text-5xl opacity-40">👤</span>
+                    <!-- Köşe İşaretleri -->
+                    <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-purple-400"></div>
+                    <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-purple-400"></div>
+                    <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-purple-400"></div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-purple-400"></div>
+                </div>
+                <div id="faceScanStatus" class="absolute bottom-3 bg-purple-900/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-purple-200 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span> Yüz Nirengi Noktaları taranıyor...
+                </div>
+            </div>
+
+            <div class="mt-4 p-3 rounded-xl bg-purple-50 border border-purple-100 text-xs text-purple-900 space-y-1">
+                <p><strong>Eşleşen Çalışan:</strong> <span id="faceSimName">AHMET YILMAZ</span></p>
+                <p><strong>Doğruluk Skoru:</strong> <span id="faceSimScore" class="font-bold text-green-600">%99.4</span></p>
+                <p><strong>Maaş Tutarı:</strong> <span id="faceSimAmount" class="font-bold text-purple-700">₺34,500.00</span></p>
+            </div>
+
+            <button onclick="closeFaceTestModal()" class="w-full mt-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition">
+                Kapat
+            </button>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+
+</html>

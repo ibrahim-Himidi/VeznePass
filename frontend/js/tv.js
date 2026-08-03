@@ -91,6 +91,19 @@ function updateTV(data) {
     const nameEl = document.getElementById('currentName');
     const recentEl = document.getElementById('recentList');
 
+    if (data.tv_enabled === false || (data.settings && data.settings.tv_enabled === false)) {
+        lastCalledNumber = null;
+        numberEl.textContent = '—';
+        nameEl.textContent = 'TV Yayını Durduruldu';
+        recentEl.innerHTML = `
+            <div class="tv-recent-item">
+                <span class="number">⏸</span>
+                <span class="text-amber-400 font-medium">TV Ekran Yayını Yönetici Tarafından Geçici Olarak Durduruldu</span>
+            </div>
+        `;
+        return;
+    }
+
     if (data.period_closed) {
         lastCalledNumber = null;
         numberEl.textContent = '—';
