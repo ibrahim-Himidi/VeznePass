@@ -172,13 +172,23 @@ async function loadAnalytics() {
         const data = await apiGet('/api/settings/analytics');
 
         const activeBadge = document.getElementById('activePeriodBadgeSettings');
-        if (activeBadge) {
-            if (data.active_period) {
+        const finishCard = document.getElementById('finishSeasonCardSettings');
+
+        if (data.active_period) {
+            if (activeBadge) {
                 activeBadge.textContent = `✅ ${data.period_name || 'Aktif Sezon'}`;
                 activeBadge.className = 'text-xs px-3 py-1 rounded-full font-bold bg-green-100 text-green-800 border border-green-200';
-            } else {
+            }
+            if (finishCard) {
+                finishCard.classList.remove('hidden');
+            }
+        } else {
+            if (activeBadge) {
                 activeBadge.textContent = '⚠️ Aktif Sezon Yok (Excel Yükleyin)';
                 activeBadge.className = 'text-xs px-3 py-1 rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-200';
+            }
+            if (finishCard) {
+                finishCard.classList.add('hidden');
             }
         }
         
