@@ -14,7 +14,6 @@ router = APIRouter(prefix="/api/settings", tags=["settings"])
 class SettingsUpdatePayload(BaseModel):
     tv_enabled: Optional[bool] = None
     queue_enabled: Optional[bool] = None
-    face_rec_mode: Optional[str] = None  # OFF, SIMULATION, ACTIVE
 
 
 async def fetch_settings_dict():
@@ -29,8 +28,7 @@ async def fetch_settings_dict():
         
         return {
             "tv_enabled": settings.get("tv_enabled", "1") == "1",
-            "queue_enabled": settings.get("queue_enabled", "1") == "1",
-            "face_rec_mode": settings.get("face_rec_mode", "SIMULATION")
+            "queue_enabled": settings.get("queue_enabled", "1") == "1"
         }
     finally:
         await db.close()
@@ -54,11 +52,6 @@ async def update_settings(payload: SettingsUpdatePayload):
         if payload.queue_enabled is not None:
             val = "1" if payload.queue_enabled else "0"
             await db.execute("INSERT INTO system_settings (key, value) VALUES ('queue_enabled', ?) ON CONFLICT(key) DO UPDATE SET value=?", (val, val))
-
-        if payload.face_rec_mode is not None:
-            if payload.face_rec_mode not in ["OFF", "SIMULATION", "ACTIVE"]:
-                raise HTTPException(status_code=400, detail="Geçersiz yüz tanıma modu.")
-            await db.execute("INSERT INTO system_settings (key, value) VALUES ('face_rec_mode', ?) ON CONFLICT(key) DO UPDATE SET value=?", (payload.face_rec_mode, payload.face_rec_mode))
 
         await db.commit()
     finally:

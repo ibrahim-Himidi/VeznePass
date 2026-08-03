@@ -67,7 +67,6 @@ async def init_db():
 
             INSERT OR IGNORE INTO system_settings (key, value) VALUES ('tv_enabled', '1');
             INSERT OR IGNORE INTO system_settings (key, value) VALUES ('queue_enabled', '1');
-            INSERT OR IGNORE INTO system_settings (key, value) VALUES ('face_rec_mode', 'SIMULATION');
         """)
         await db.commit()
     finally:

@@ -4,8 +4,7 @@
 
 let currentSettings = {
     tv_enabled: true,
-    queue_enabled: true,
-    face_rec_mode: 'SIMULATION'
+    queue_enabled: true
 };
 
 let activeTab = 'paid';
@@ -56,12 +55,6 @@ function updateSettingsUI() {
             queueBadge.className = 'text-xs px-2.5 py-1 rounded-full font-bold bg-amber-100 text-amber-700';
         }
     }
-
-    // Face Rec Select
-    const faceSelect = document.getElementById('faceRecModeSelect');
-    if (faceSelect) {
-        faceSelect.value = currentSettings.face_rec_mode || 'SIMULATION';
-    }
 }
 
 async function toggleTV(enabled) {
@@ -83,17 +76,6 @@ async function toggleQueue(enabled) {
         showToast(enabled ? 'Sıra Alma Sistemi Açıldı' : 'Sıra Alma Sistemi Durduruldu', enabled ? 'success' : 'warning');
     } catch (err) {
         showToast('Sıra ayarı güncellenemedi: ' + err.message, 'error');
-    }
-}
-
-async function changeFaceRecMode(mode) {
-    try {
-        const res = await apiPost('/api/settings', { face_rec_mode: mode });
-        currentSettings = res.settings;
-        updateSettingsUI();
-        showToast('Yüz tanıma modu güncellendi: ' + mode, 'success');
-    } catch (err) {
-        showToast('Yüz tanıma modu değiştirilemedi: ' + err.message, 'error');
     }
 }
 
@@ -265,25 +247,4 @@ function onTabSearch(q) {
     }
 }
 
-// Face Modal Simulator
-function openFaceTestModal() {
-    const modal = document.getElementById('faceTestModal');
-    if (modal) modal.classList.remove('hidden');
 
-    const statusEl = document.getElementById('faceScanStatus');
-    if (statusEl) {
-        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span> Yüz Nirengi Noktaları taranıyor...`;
-    }
-
-    setTimeout(() => {
-        if (statusEl) {
-            statusEl.innerHTML = `✅ Kimlik Doğrulandı (%99.4 Uyum)`;
-            statusEl.className = `absolute bottom-3 bg-green-900/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-green-200 flex items-center gap-1.5`;
-        }
-    }, 1500);
-}
-
-function closeFaceTestModal() {
-    const modal = document.getElementById('faceTestModal');
-    if (modal) modal.classList.add('hidden');
-}

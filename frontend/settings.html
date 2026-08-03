@@ -53,19 +53,6 @@
             border: 1px solid rgba(226, 232, 240, 0.8);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
         }
-        .face-scanner-line {
-            position: absolute;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, transparent);
-            animation: scan 2s infinite ease-in-out;
-            box-shadow: 0 0 12px #3b82f6;
-        }
-        @keyframes scan {
-            0% { top: 10%; }
-            50% { top: 85%; }
-            100% { top: 10%; }
-        }
     </style>
 </head>
 
@@ -84,7 +71,7 @@
                     <h1 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                         ⚙️ Ayarlar & Analiz Paneli
                     </h1>
-                    <p class="text-xs text-slate-500">Sistem Şalterleri, Ödeme İstatistikleri & Yüz Tanıma Modu</p>
+                    <p class="text-xs text-slate-500">Sistem Şalterleri & Ödeme İstatistikleri</p>
                 </div>
             </div>
             <div class="flex items-center gap-3">
@@ -103,10 +90,10 @@
         <!-- ═══ 1. SİSTEM ŞALTERLERİ VE AYARLAR ═══ -->
         <section class="glass-card rounded-2xl p-6 shadow-sm">
             <h2 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                <span>🎛️</span> Sistem Şalterleri ve Mod Kontrolleri
+                <span>🎛️</span> Sistem Şalterleri
             </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- TV Ekranı Şalteri -->
                 <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-xs flex flex-col justify-between">
                     <div class="flex items-start justify-between mb-3">
@@ -148,33 +135,6 @@
                             <input type="checkbox" id="queueToggle" onchange="toggleQueue(this.checked)">
                             <span class="slider"></span>
                         </label>
-                    </div>
-                </div>
-
-                <!-- Yüz Tanıma Entegrasyonu -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 transition shadow-xs flex flex-col justify-between">
-                    <div class="flex items-start justify-between mb-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
-                                📷
-                            </div>
-                            <div>
-                                <h3 class="font-bold text-slate-800 text-sm">Yüz Tanıma Entegrasyonu</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Vezne ödemelerinde yüz doğrulama modu.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="space-y-2 pt-2 border-t border-slate-100">
-                        <div class="flex items-center justify-between gap-2">
-                            <select id="faceRecModeSelect" onchange="changeFaceRecMode(this.value)" class="text-xs font-semibold px-3 py-1.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-700 focus:ring-2 focus:ring-purple-500 focus:outline-none flex-1">
-                                <option value="OFF">❌ Pasif (Kapalı)</option>
-                                <option value="SIMULATION">🔮 Simülasyon Modu</option>
-                                <option value="ACTIVE">📷 Canlı Kamera Doğrulama</option>
-                            </select>
-                            <button onclick="openFaceTestModal()" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-lg transition shadow-xs">
-                                Test Et
-                            </button>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -307,44 +267,6 @@
         </section>
 
     </main>
-
-    <!-- ═══ YÜZ TANIMA TEST MODALI ═══ -->
-    <div id="faceTestModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
-        <div class="bg-white rounded-3xl p-6 max-w-md w-full mx-4 shadow-2xl relative border border-slate-100">
-            <button onclick="closeFaceTestModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 font-bold text-xl">✕</button>
-            <h3 class="text-lg font-extrabold text-slate-900 mb-1 flex items-center gap-2">
-                📸 Yüz Tanıma Simülatörü
-            </h3>
-            <p class="text-xs text-slate-500 mb-4">Vezne ödeme anındaki canlı yüz tarama ve kimlik eşleştirme ekranı</p>
-
-            <!-- Kamera Ekranı / Simülatörü -->
-            <div class="relative w-full h-64 bg-slate-900 rounded-2xl overflow-hidden flex items-center justify-center border-2 border-purple-500/50 shadow-inner">
-                <div class="face-scanner-line"></div>
-                <!-- Yüz Çerçevesi -->
-                <div class="w-40 h-48 border-2 border-dashed border-purple-400/80 rounded-3xl flex items-center justify-center relative">
-                    <span class="text-5xl opacity-40">👤</span>
-                    <!-- Köşe İşaretleri -->
-                    <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-purple-400"></div>
-                    <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-purple-400"></div>
-                    <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-purple-400"></div>
-                    <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-purple-400"></div>
-                </div>
-                <div id="faceScanStatus" class="absolute bottom-3 bg-purple-900/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-purple-200 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span> Yüz Nirengi Noktaları taranıyor...
-                </div>
-            </div>
-
-            <div class="mt-4 p-3 rounded-xl bg-purple-50 border border-purple-100 text-xs text-purple-900 space-y-1">
-                <p><strong>Eşleşen Çalışan:</strong> <span id="faceSimName">AHMET YILMAZ</span></p>
-                <p><strong>Doğruluk Skoru:</strong> <span id="faceSimScore" class="font-bold text-green-600">%99.4</span></p>
-                <p><strong>Maaş Tutarı:</strong> <span id="faceSimAmount" class="font-bold text-purple-700">₺34,500.00</span></p>
-            </div>
-
-            <button onclick="closeFaceTestModal()" class="w-full mt-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl transition">
-                Kapat
-            </button>
-        </div>
-    </div>
 
     <script src="/js/api.js"></script>
     <script src="/js/settings.js"></script>
